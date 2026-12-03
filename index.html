@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جاسوس</title>
+<meta name="theme-color" content="#0E0E12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="جاسوس">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0E12;--cd:#16161C;--tx:#F5F5F7;--t2:#9A9AA5;--ac:#7C5CFF;--ok:#00D1B2;--rd:#FF4D5E;--ln:#26262F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100%}
+#app{max-width:480px;margin:0 auto;padding:20px 16px 40px;min-height:100vh;display:flex;flex-direction:column;gap:14px;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.92);opacity:.3}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{50%{opacity:.55}}
+h1{font-size:44px;margin:0;font-weight:800}h2{font-size:24px;margin:0}h3{margin:0;font-size:15px;color:var(--t2);font-weight:600}
+p{margin:0;color:var(--t2);line-height:1.9}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.b{border:0;border-radius:16px;padding:15px 18px;font:600 16px inherit;font-family:inherit;background:var(--ac);color:#fff;min-height:52px;cursor:pointer;width:100%}
+.b:active{transform:scale(.98)}.b.g{background:#22222b;color:var(--tx)}.b.r{background:var(--rd)}.b.o{background:var(--ok);color:#06231f}.b:disabled{opacity:.35}
+.b.s{min-height:44px;padding:10px;font-size:14px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.x{flex:0 0 auto}
+input{background:#0E0E12;border:1px solid var(--ln);color:var(--tx);border-radius:12px;padding:12px;font:16px Vazirmatn,Tahoma;width:100%;min-height:46px}
+input:focus{outline:2px solid var(--ac)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{flex:1 0 auto;border:1px solid var(--ln);background:#0E0E12;color:var(--tx);border-radius:12px;padding:11px 14px;font:14px Vazirmatn,Tahoma;min-height:44px;cursor:pointer}
+.ch button.on{background:var(--ac);border-color:var(--ac)}.ch button:disabled{opacity:.3}
+.tm{font-size:84px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;line-height:1}
+.tm.w{color:var(--rd);animation:pulse 1s infinite}
+.big{font-size:30px;font-weight:800;text-align:center}
+.card{text-align:center;padding:26px 16px;border-radius:22px;background:linear-gradient(160deg,#1d1a33,#16161C);border:1px solid #2c2650;animation:pop .35s}
+.card small{color:var(--t2);display:block;margin-bottom:6px}.card b{font-size:26px}.card .a{color:var(--ok)}
+.hold{min-height:200px;border-radius:24px;border:2px dashed var(--ac);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:30px;font-weight:800;user-select:none;touch-action:none;color:var(--t2)}
+.hold.on{border-style:solid;color:var(--tx)}.hold.sp{color:var(--rd)}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--t2);font-size:13px}
+.lg{width:92px;height:92px;border-radius:28px;background:var(--ac);display:grid;place-items:center;font-size:48px;margin:30px auto 6px}
+.sc{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ln)}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:#22222b;color:var(--t2)}
+.ov{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:20px;z-index:9}.ov .c{width:100%;max-width:400px}
+#ts{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#2a2a35;padding:12px 20px;border-radius:14px;z-index:10;font-size:14px;animation:pop .2s}
+.b,.ch button{touch-action:manipulation}body{overscroll-behavior:none}</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var W={"مکان‌ها":"ساحل,بیمارستان,فرودگاه,رستوران,مترو,استادیوم,عروسی,دفتر کار,هتل,سینما,دانشگاه,کتابخانه,بازار,پارک,باغ وحش,موزه,زندان,کشتی,قطار,پمپ بنزین,آرایشگاه,مدرسه,مسجد,کافه,بانک,داروخانه,سوپرمارکت,باشگاه ورزشی,استخر,کوهستان,جنگل,صحرا,کارخانه,فرودگاه,پلیس,آتش‌نشانی,شهربازی,تئاتر,رصدخانه,زیرزمین,پشت‌بام,ایستگاه اتوبوس,تاکسی,کمپ,مزرعه,قایق,اردوگاه,مطب,خوابگاه,آسانسور",
+"شغل‌ها":"معلم,پزشک,آشپز,خلبان,خبرنگار,گارسون,آرایشگر,مهندس,نجار,راننده,نقاش,پرستار,قاضی,وکیل,برنامه‌نویس,عکاس,خیاط,کشاورز,ماهیگیر,آتش‌نشان,پلیس,دندانپزشک,داروساز,نانوا,قصاب,بازیگر,خواننده,نویسنده,معمار,مکانیک,برقکار,لوله‌کش,حسابدار,منشی,فروشنده,دامپزشک,فضانورد,غواص,دوچرخه‌سوار,باغبان,کارگردان,مربی,مجری,مترجم,جراح,سرایدار,دوزنده,جواهرساز,کفاش,نگهبان",
+"فیلم و سریال":"گاندو,مارمولک,دایی جان ناپلئون,جدایی نادر از سیمین,پایتخت,شهرزاد,بازی تاج و تخت,بریکینگ بد,فرندز,تایتانیک,شاهکار,اینسپشن,گلادیاتور,جوکر,ماتریکس,شرک,مرد عنکبوتی,بتمن,هری پاتر,ارباب حلقه‌ها,جنگ ستارگان,یتیم‌خانه ایران,نون و خرما,نرگس,قرمز,مادر,شب‌های برره,ببخشید شما,بوتیک,آواتار,سرنوشت,پارازیت,گذشته,فروشنده,گاو,سنتوری,زیر درخت زیتون,باشو غریبه کوچک,خانه‌ای در شهر,کلاه قرمزی,بچه‌های آسمان,رنگ خدا,طعم گیلاس,کیمیا,هیولا,کنتس,پدرخوانده,دالان,خانه کاغذی,ویچر,استرنجر ثینگز",
+"ورزش":"فوتبال,بسکتبال,والیبال,تنیس,شنا,کشتی,وزنه‌برداری,دو ماراتن,دوچرخه‌سواری,اسکی,شطرنج,بوکس,جودو,تکواندو,کاراته,پینگ‌پنگ,بدمینتون,هندبال,رگبی,گلف,بیسبال,اسکیت,ژیمناستیک,تیراندازی,کمان‌کشی,سوارکاری,کوهنوردی,قایقرانی,سرسره,شیرجه,پارکور,دارت,بولینگ,بیلیارد,هاکی,اسنوکر,کانوئینگ,والیبال ساحلی,فوتسال,یوگا,ایروبیک,پرش ارتفاع,پرتاب نیزه,سه‌گانه,ماهیگیری,شنای همزمان,پرواز با پاراگلایدر,موج‌سواری,دوومیدانی,ورزش زورخانه",
+"ایران":"تخت جمشید,میدان نقش جهان,برج میلاد,زورخانه,سفره هفت‌سین,چهارشنبه‌سوری,شب یلدا,نوروز,حافظیه,سعدیه,قالی,گلیم,زعفران,پسته,چلوکباب,قورمه‌سبزی,آش رشته,فسنجان,دیزی,باقلوا,گز,سوهان,فالوده,بستنی سنتی,سماور,چای,تار,سنتور,کمانچه,دف,تنبک,شاهنامه,فردوسی,خیام,رستم,سیمرغ,دماوند,کویر لوت,خلیج فارس,قشم,کیش,یزد,شیراز,اصفهان,تبریز,مشهد,کاشان,رشت,بازار وکیل,ارگ بم,باغ ایرانی,پل خواجو,حمام سنتی,تعارف,مهمانی,ترشی,چادر شب",
+"عمومی":"پیتزا,همبرگر,شکلات,قهوه,چای,بستنی,پاپ‌کورن,موبایل,لپ‌تاپ,تلویزیون,دوچرخه,ماشین,هواپیما,کتاب,مداد,عینک,ساعت,چتر,کیف,کفش,کلید,آینه,تخت,مبل,یخچال,ماکروویو,جارو,چراغ‌قوه,بالن,بادکنک,کادو,تولد,کریسمس,برف,باران,رنگین‌کمان,ستاره,ماه,خورشید,آتش,آتش‌بازی,سفر,دوربین,گیتار,پیانو,بازی شطرنج,پازل,مسابقه,کمدی,ترس,دوست,خانواده,ماجراجویی"};
+var CATS={mix:"ترکیبی"};var K=Object.keys(W);K.forEach(function(k){CATS[k]=k});
+var WL=[];K.forEach(function(k){W[k].split(",").forEach(function(w){if(WL.indexOf(k+"|"+w)<0)WL.push(k+"|"+w)})});
+var SK="jasoos-v1",S,tmr;
+var D={sc:"welcome",pl:["بازیکن ۱","بازیکن ۲","بازیکن ۳"],spies:1,time:3,rounds:3,cat:"mix",order:"seq",fb:"all",hint:0,custom:[],scores:{},used:[],r:null,rn:0,modal:null};
+try{S=Object.assign({},D,JSON.parse(localStorage.getItem(SK))||{})}catch(e){S=D}
+function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
+function fa(n){return Math.round(n).toLocaleString("fa-IR")}
+function toast(m){var t=document.createElement("div");t.id="ts";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+function rnd(n){return Math.floor(Math.random()*n)}
+function norm(s){return String(s).replace(/[\u200c\s]+/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").trim()}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function maxSp(){return S.pl.length>=8?2:1}
+function chips(key,opts,cur){return '<div class="ch">'+opts.map(function(o){return '<button data-a="set" data-k="'+key+'" data-v="'+o[0]+'" class="'+(String(cur)==String(o[0])?"on":"")+'">'+o[1]+'</button>'}).join("")+'</div>'}
+function mm(s){s=Math.max(0,Math.ceil(s));return fa(Math.floor(s/60)).padStart?fa(Math.floor(s/60))+":"+fa(s%60).padStart(2,"۰"):""}
+function tcls(s){return "tm"+(s<=30?" w":"")}
+
+var V={
+welcome:function(){return '<div class="lg">🕵️</div><h1 style="text-align:center">جاسوس</h1><p style="text-align:center">یک نفر جاسوس است و کلمه را نمی‌داند. با سؤال و جواب هوشمندانه، جاسوس را پیدا کنید؛ یا اگر جاسوسید، کلمه را حدس بزنید.</p><div style="flex:1"></div>'+(ios&&!stand?'<div class="c"><p>📲 نصب روی آیفون: در Safari دکمهٔ اشتراک‌گذاری ⬆️ را بزنید و «Add to Home Screen» (افزودن به صفحهٔ اصلی) را انتخاب کنید. بعد از آن بازی آفلاین هم کار می‌کند.</p></div>':'')+(ip?'<button class="b g" data-a="inst">نصب برنامه</button>':'')+(S.r?'<button class="b o" data-a="cont">ادامهٔ بازی</button>':'')+'<button class="b" data-a="go" data-v="set">شروع بازی</button><button class="b g" data-a="go" data-v="rules">راهنما و قوانین</button><button class="b g s" data-a="fs">تمام‌صفحه</button>'},
+rules:function(){return '<h2>قوانین</h2><div class="c"><p>۱. هر بازیکن گوشی را می‌گیرد و نقشش را مخفیانه می‌بیند: کلمهٔ مشترک یا «جاسوس».</p><p>۲. نوبتی از هم سؤال می‌پرسید؛ سؤال نباید کلمه را لو بدهد.</p><p>۳. هر کس می‌تواند در هر دست یک‌بار اتهام بزند؛ بقیه رأی می‌دهند.</p><p>۴. جاسوس می‌تواند هر زمان «حدس زدم!» را بزند.</p><p><b style="color:var(--tx)">امتیاز:</b> غیرجاسوس برنده ۱، متهم‌کنندهٔ موفق +۱، جاسوسِ لو نرفته ۲، حدس درست ۳، اتهام اشتباه گروه: +۱ برای جاسوس.</p></div><button class="b" data-a="go" data-v="'+(S.pl?"welcome":"welcome")+'">بازگشت</button>'},
+set:function(){var n=S.pl.length,ms=maxSp();if(S.spies>ms)S.spies=ms;
+return '<div class="top"><span>تنظیمات بازی</span><span>'+fa(n)+' بازیکن</span></div><div class="c"><h3>بازیکن‌ها (۳ تا ۲۰)</h3>'+S.pl.map(function(p,i){return '<div class="row"><input data-a="name" data-i="'+i+'" value="'+esc(p)+'" maxlength="16"><button class="b g s x" data-a="delp" data-i="'+i+'" style="width:52px">✕</button></div>'}).join("")+'<button class="b g s" data-a="addp">+ افزودن بازیکن</button></div>'+
+'<div class="c"><h3>تعداد جاسوس</h3>'+chips("spies",[[1,"۱ نفر"]].concat(ms>1?[[2,"۲ نفر"]]:[]),S.spies)+'<h3>زمان هر دست</h3>'+chips("time",[[2,"۲ دقیقه"],[3,"۳ دقیقه"],[4,"۴ دقیقه"]],S.time)+'<h3>تعداد دست‌ها</h3>'+chips("rounds",[[1,"۱"],[3,"۳"],[5,"۵"],[0,"∞"]],S.rounds)+'<h3>ترتیب نوبت</h3>'+chips("order",[["seq","به‌ترتیب"],["rnd","تصادفی"]],S.order)+'<h3>صدا و لرزش</h3>'+chips("fb",[["all","صدا و لرزش"],["snd","فقط صدا"],["off","خاموش"]],S.fb)+'<h3>نمایش دستهٔ کلمه به جاسوس</h3>'+chips("hint",[[0,"خیر"],[1,"بله"]],S.hint)+'<h3>دستهٔ کلمات</h3>'+chips("cat",Object.keys(CATS).map(function(k){return [k,CATS[k]]}).concat(S.custom.length?[["custom","سفارشی"]]:[]),S.cat)+'</div>'+
+'<div class="c"><h3>کلمهٔ سفارشی</h3><div class="row"><input id="cw" placeholder="مثلاً: جشن تولد"><button class="b s x" data-a="addw" style="width:80px">افزودن</button></div>'+(S.custom.length?'<div class="ch">'+S.custom.map(function(w,i){return '<button data-a="delw" data-i="'+i+'">'+esc(w)+' ✕</button>'}).join("")+'</div>':'')+'</div><button class="b" data-a="start">شروع دست</button><button class="b g s" data-a="go" data-v="welcome">بازگشت</button>'},
+roles:function(){var r=S.r,i=r.seen,p=S.pl[i];
+return '<div class="top"><span>توزیع نقش‌ها</span><span>'+fa(i+1)+' از '+fa(S.pl.length)+'</span></div><div style="flex:1"></div><div class="card"><small>گوشی را بدهید به</small><b>'+esc(p)+'</b></div><div class="hold" id="hold">نگه دار تا نقشت را ببینی</div><button class="b o" id="hid" data-a="seen" disabled>پنهان کردم و گوشی را می‌دهم</button><div style="flex:1"></div>'},
+game:function(){var r=S.r;
+return '<div class="top"><span>دست '+fa(S.rn+1)+'</span><span>'+(CATS[S.cat]||"سفارشی")+'</span></div><div id="tm" class="'+tcls(r.rem)+'">'+mm(r.rem)+'</div><div class="card" id="turn"><small>نوبت سؤال پرسیدن</small><b>'+esc(S.pl[r.asker])+'</b><small style="margin-top:14px">نوبت جواب دادن</small><b class="a">'+esc(S.pl[r.ans])+'</b></div><button class="b o" data-a="next">پاسخ داده شد ←</button><div class="row"><button class="b g s" data-a="next">رد کردن نوبت</button><button class="b g s" data-a="pause">'+(r.run?"توقف موقت":"ادامه")+'</button></div><div class="row"><button class="b s r" data-a="go" data-v="accuse">اتهام به جاسوس</button><button class="b s" data-a="go" data-v="guess">حدس زدم!</button></div><button class="b g s" data-a="modal" data-v="end">پایان دست</button>'},
+accuse:function(){var r=S.r;
+return '<h2>اتهام به جاسوس</h2><div class="c"><h3>چه کسی اتهام می‌زند؟ (هرکس یک‌بار)</h3><div class="ch">'+S.pl.map(function(p,i){return '<button data-a="acc" data-i="'+i+'" '+(r.accused.indexOf(i)>=0?"disabled":"")+' class="'+(r.acc===i?"on":"")+'">'+esc(p)+'</button>'}).join("")+'</div><h3>مظنون کیست؟</h3><div class="ch">'+S.pl.map(function(p,i){return '<button data-a="sus" data-i="'+i+'" '+(i===r.acc?"disabled":"")+' class="'+(r.susp===i?"on":"")+'">'+esc(p)+'</button>'}).join("")+'</div></div><button class="b" data-a="tovote">رأی‌گیری</button><button class="b g" data-a="back">بازگشت به بازی</button>'},
+vote:function(){var r=S.r,v=S.pl.length-1;
+return '<h2>رأی‌گیری</h2><div class="card"><small>مظنون</small><b>'+esc(S.pl[r.susp])+'</b></div><p>همه جز مظنون رأی می‌دهند. چند نفر گفتند «جاسوس است»؟ (از '+fa(v)+' رأی)</p><div class="c"><div class="row"><button class="b g x" data-a="yes" data-v="1" style="width:64px">+</button><div class="big">'+fa(r.yes||0)+'</div><button class="b g x" data-a="yes" data-v="-1" style="width:64px">−</button></div><p style="text-align:center">«جاسوس نیست»: '+fa(v-(r.yes||0))+'</p></div><button class="b" data-a="cast">ثبت نتیجه</button><button class="b g" data-a="go" data-v="accuse">بازگشت</button>'},
+guess:function(){var r=S.r;
+return '<h2>حدس جاسوس</h2><div class="c"><h3>چه کسی حدس می‌زند؟</h3><div class="ch">'+S.pl.map(function(p,i){return '<button data-a="gw" data-i="'+i+'" class="'+(r.gw===i?"on":"")+'">'+esc(p)+'</button>'}).join("")+'</div><h3>کلمه</h3><input id="gt" placeholder="کلمه یا مکان مخفی…"></div><button class="b" data-a="gsub">ثبت حدس</button><button class="b g" data-a="back">بازگشت به بازی</button>'},
+result:function(){var r=S.r,x=r.res,last=S.rounds&&S.rn>=S.rounds;
+return '<div class="card"><small>'+x.who+'</small><b>'+x.title+'</b></div><div class="c"><p>'+x.why+'</p><div class="sc"><span>کلمه</span><b>'+esc(r.word)+'</b></div><div class="sc"><span>جاسوس‌ها</span><b style="color:var(--rd)">'+r.spies.map(function(i){return esc(S.pl[i])}).join("، ")+'</b></div>'+Object.keys(x.d).filter(function(k){return x.d[k]}).map(function(k){return '<div class="sc"><span>'+esc(k)+'</span><b style="color:var(--ok)">+'+fa(x.d[k])+'</b></div>'}).join("")+'</div>'+(last?'<button class="b" data-a="go" data-v="final">نتیجهٔ نهایی</button>':'<button class="b" data-a="nexth">شروع دست بعدی</button><button class="b g" data-a="go" data-v="board">جدول امتیاز</button><button class="b g s" data-a="go" data-v="final">پایان بازی</button>')},
+board:function(){return '<h2>جدول امتیاز</h2><div class="c">'+rank().map(function(e,i){return '<div class="sc"><span>'+fa(i+1)+'. '+esc(e[0])+'</span><b>'+fa(e[1])+'</b></div>'}).join("")+'</div><button class="b" data-a="go" data-v="result">بازگشت</button>'},
+final:function(){var rk=rank(),top=rk[0][1],ws=rk.filter(function(e){return e[1]===top}).map(function(e){return e[0]});
+return '<div class="lg">🏆</div><div class="big">'+(ws.length>1?"برنده‌ها":"برنده")+'</div><div class="card"><b>'+ws.map(esc).join(" و ")+'</b><small style="margin-top:8px">'+fa(top)+' امتیاز</small></div><div class="c">'+rk.map(function(e,i){return '<div class="sc"><span>'+fa(i+1)+'. '+esc(e[0])+'</span><b>'+fa(e[1])+'</b></div>'}).join("")+'</div><button class="b" data-a="again">شروع دوباره (همان بازیکن‌ها)</button><button class="b g" data-a="editp">ویرایش بازیکن‌ها</button>'}
+};
+function rank(){return S.pl.map(function(p){return [p,S.scores[p]||0]}).sort(function(a,b){return b[1]-a[1]})}
+function render(){var m="";if(S.modal==="end")m='<div class="ov"><div class="c"><h2>پایان دست؟</h2><p>جاسوس لو نرفته و دست تمام می‌شود.</p><div class="row"><button class="b g" data-a="modal" data-v="">انصراف</button><button class="b r" data-a="endtime">پایان</button></div></div></div>';
+document.getElementById("app").innerHTML=V[S.sc]()+m;save();wake();if(S.sc==="roles")bindHold()}
+function bindHold(){var h=document.getElementById("hold"),r=S.r,sp=r.spies.indexOf(r.seen)>=0;
+function on(e){e.preventDefault();h.classList.add("on");if(sp)h.classList.add("sp");h.innerHTML=sp?"تو جاسوس هستی"+(S.hint&&r.cat?'<br><small style="font-size:15px;color:var(--t2)">دسته: '+esc(r.cat)+"</small>":""):esc(r.word);vib(20);document.getElementById("hid").disabled=false}
+function off(){h.classList.remove("on","sp");h.textContent="نگه دار تا نقشت را ببینی"}
+h.addEventListener("pointerdown",on);["pointerup","pointerleave","pointercancel"].forEach(function(t){h.addEventListener(t,off)});h.addEventListener("contextmenu",function(e){e.preventDefault()})}
+
+function advance(){var r=S.r,n=S.pl.length,prev=r.asker;r.asker=r.ans;var c=[];for(var i=0;i<n;i++)if(i!==r.asker&&(i!==prev||n<=2))c.push(i);
+if(S.order==="rnd")r.ans=c[rnd(c.length)];else{for(var k=1;k<=n;k++){var j=(r.asker+k)%n;if(c.indexOf(j)>=0){r.ans=j;break}}}}
+function startRound(){var pool=[];if(S.cat==="custom"&&!S.custom.length)S.cat="mix";WL.forEach(function(x){var p=x.split("|");if(S.cat==="mix"||S.cat===p[0])pool.push(p)});S.custom.forEach(function(c){if(S.cat==="mix"||S.cat==="custom")pool.push(["سفارشی",c])});
+var fr=pool.filter(function(p){return S.used.indexOf(p[1])<0});if(!fr.length){S.used=[];fr=pool}
+var pk=fr[rnd(fr.length)],w=pk[1];S.used.push(w);var n=S.pl.length,sp=[];while(sp.length<S.spies){var i=rnd(n);if(sp.indexOf(i)<0)sp.push(i)}
+var a=rnd(n);S.r={word:w,cat:pk[0],spies:sp,seen:0,asker:a,ans:(a+1)%n,rem:S.time*60,run:false,accused:[],bonus:{},yes:0};advance();S.r.asker=a;S.r.ans=(a+1)%n;
+S.sc="roles";render()}
+function finish(kind,x){var r=S.r,d={},sp=r.spies.map(function(i){return S.pl[i]});S.pl.forEach(function(p){d[p]=0});
+var non=S.pl.filter(function(p){return sp.indexOf(p)<0});Object.keys(r.bonus).forEach(function(k){d[k]+=r.bonus[k]});var res;
+if(kind==="caught"){non.forEach(function(p){d[p]+=1});d[S.pl[r.acc]]+=1;res={who:"گروه برنده شد",title:"جاسوس لو رفت!",why:"اکثریت به جاسوس بودن «"+S.pl[r.susp]+"» رأی دادند و درست بود؛ غیرجاسوس‌ها ۱ امتیاز و اتهام‌زننده ۱ امتیاز اضافه گرفت."}}
+else if(kind==="time"){sp.forEach(function(p){d[p]+=2});res={who:"جاسوس برنده شد",title:"جاسوس لو نرفت",why:"دست بدون شناسایی جاسوس تمام شد؛ جاسوس ۲ امتیاز می‌گیرد."}}
+else if(kind==="gok"){sp.forEach(function(p){if(p===S.pl[r.gw])d[p]+=3});res={who:"جاسوس برنده شد",title:"حدس درست!",why:"«"+S.pl[r.gw]+"» کلمه را درست حدس زد؛ ۳ امتیاز."}}
+else{non.forEach(function(p){d[p]+=1});res={who:"گروه برنده شد",title:"حدس اشتباه",why:"«"+S.pl[r.gw]+"» کلمه را اشتباه حدس زد؛ غیرجاسوس‌ها ۱ امتیاز."}}
+res.d=d;Object.keys(d).forEach(function(p){S.scores[p]=(S.scores[p]||0)+d[p]});r.res=res;r.run=false;try{wl&&wl.release()}catch(e){}S.rn++;S.sc="result";S.modal=null;render()}
+
+function tick(){var r=S.r;if(!r||S.sc!=="game"||!r.run)return;r.rem=(r.end-Date.now())/1000;
+var sec=Math.ceil(r.rem);if(sec!==r.ls){r.ls=sec;if(sec===30){beep(880,.25);vib(80)}else if(sec<=10&&sec>0){beep(660,.08);vib(30)}}if(r.rem<=0){r.rem=0;beep(440,.7);vib([200,100,200]);finish("time");return}var e=document.getElementById("tm");if(e){e.textContent=mm(r.rem);e.className=tcls(r.rem)}}
+setInterval(tick,250);
+function begin(){var r=S.r;r.end=Date.now()+r.rem*1000;r.run=true;S.sc="game";render()}
+
+document.addEventListener("click",function(ev){var t=ev.target.closest("[data-a]");if(!t||t.tagName==="INPUT")return;var a=t.dataset.a,v=t.dataset.v,i=+t.dataset.i,r=S.r;
+switch(a){
+case"go":S.sc=v;render();break;
+case"cont":S.sc=r.res?"result":(r.rem<S.time*60||r.seen>=S.pl.length?"game":"roles");if(S.sc==="game"&&r.run){r.end=Date.now()+r.rem*1000}render();break;
+case"inst":ip&&ip.prompt();ip=null;render();break;
+case"fs":(document.documentElement.requestFullscreen||function(){toast("مرورگر از تمام‌صفحه پشتیبانی نمی‌کند")}).call(document.documentElement);break;
+case"set":S[t.dataset.k]=isNaN(+v)?v:+v;render();break;
+case"addp":if(S.pl.length>=20)return toast("حداکثر ۲۰ بازیکن");S.pl.push("بازیکن "+fa(S.pl.length+1));render();break;
+case"delp":if(S.pl.length<=3)return toast("حداقل ۳ بازیکن لازم است");S.pl.splice(i,1);render();break;
+case"addw":var w=document.getElementById("cw").value.trim();if(!w)return toast("کلمه را وارد کنید");if(S.custom.indexOf(w)<0)S.custom.push(w);render();break;
+case"delw":S.custom.splice(i,1);render();break;
+case"start":var nm=S.pl.map(function(x){return x.trim()});if(nm.some(function(x){return !x}))return toast("نام همهٔ بازیکن‌ها را وارد کنید");if(new Set(nm).size!==nm.length)return toast("نام بازیکن‌ها نباید تکراری باشد");S.pl=nm;startRound();break;
+case"seen":if(r.seen+1>=S.pl.length){r.seen++;begin()}else{r.seen++;render()}break;
+case"next":advance();render();break;
+case"pause":if(r.run){r.rem=(r.end-Date.now())/1000;r.run=false}else{r.end=Date.now()+r.rem*1000;r.run=true}render();break;
+case"modal":S.modal=v||null;render();break;
+case"endtime":finish("time");break;
+case"acc":r.acc=i;if(r.susp===i)r.susp=null;render();break;
+case"sus":r.susp=i;render();break;
+case"back":if(r.run===false&&r.rem>0&&!r.pausedByMenu){}r.acc=r.susp=r.gw=null;S.sc="game";render();break;
+case"tovote":if(r.acc==null||r.susp==null)return toast("اتهام‌زننده و مظنون را انتخاب کنید");r.yes=0;S.sc="vote";render();break;
+case"yes":r.yes=Math.max(0,Math.min(S.pl.length-1,(r.yes||0)+ +v));render();break;
+case"cast":var vt=S.pl.length-1;r.accused.push(r.acc);if(r.yes>vt/2&&r.spies.indexOf(r.susp)>=0){finish("caught")}else if(r.yes>vt/2){r.bonus[S.pl[r.spies[0]]]=(r.bonus[S.pl[r.spies[0]]]||0)+1;toast("«"+S.pl[r.susp]+"» جاسوس نبود! جاسوس ۱ امتیاز گرفت");r.acc=r.susp=null;S.sc="game";render()}else{toast("رأی کافی نبود؛ بازی ادامه دارد");r.acc=r.susp=null;S.sc="game";render()}break;
+case"gw":r.gw=i;render();break;
+case"gsub":if(r.gw==null)return toast("بازیکن حدس‌زننده را انتخاب کنید");if(r.spies.indexOf(r.gw)<0)return toast("این بازیکن جاسوس نیست!");var g=document.getElementById("gt").value;if(!g.trim())return toast("کلمه را وارد کنید");finish(norm(g)===norm(r.word)?"gok":"gbad");break;
+case"nexth":startRound();break;
+case"again":S.scores={};S.rn=0;S.used=[];startRound();break;
+case"editp":S.scores={};S.rn=0;S.r=null;S.sc="set";render();break}});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset.a==="name"){S.pl[+t.dataset.i]=t.value;save()}});
+if(S.r&&S.r.run){S.r.rem=Math.max(0,(S.r.end-Date.now())/1000)}
+if(S.sc==="roles"&&S.r){S.r.seen=Math.min(S.r.seen,S.pl.length-1)}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),stand=!!(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)),ip=null,wl=null,ac=null;
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();ip=e;if(S.sc==="welcome")render()});
+function unlock(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}}
+function beep(f,d){if(S.fb==="off")return;unlock();try{var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function vib(p){if(S.fb==="all"&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+function wake(){try{if(navigator.wakeLock&&S.sc==="game"&&S.r&&S.r.run&&!wl)navigator.wakeLock.request("screen").then(function(l){wl=l;l.addEventListener("release",function(){wl=null})}).catch(function(){})}catch(e){}}
+document.addEventListener("click",unlock);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)wake()});
+if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+render();
+</script>
+</body>
+</html>
